@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Harbors — Spot the Difference</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #101623 radial-gradient(1200px 700px at 50% -10%, #24365c 0%, #101623 62%);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #eef2f8;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 10px; gap: 8px; overflow: hidden;
+  }
+  #stage {
+    position: relative;
+    width: min(1280px, 98vw, calc((100vh - 46px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+  }
+  canvas {
+    width: 100%; height: 100%; display: block;
+    border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08);
+    background: #182238;
+    cursor: none;
+    touch-action: manipulation;
+  }
+  #foot {
+    font-size: 12.5px; letter-spacing: .02em; color: #9fb0c9; text-align: center;
+    user-select: none;
+  }
+  #foot b { color: #d7e3f5; font-weight: 600; }
+  kbd {
+    background: #22304d; border: 1px solid #3a4f78; border-bottom-width: 2px;
+    border-radius: 4px; padding: 0 5px; font-family: inherit; font-size: 11.5px; color: #e8eff9;
+  }
+</style>
+</head>
+<body>
+  <div id="stage"><canvas id="game" width="1280" height="720" tabindex="0"
+    aria-label="Twin Harbors, a spot the difference game. Click a difference in either picture, or move the magnifier with arrow keys and press Enter."></canvas></div>
+  <div id="foot">
+    <b>Twin Harbors</b> · click a difference in either picture ·
+    <kbd>←↑↓→</kbd> magnifier · <kbd>Enter</kbd> mark · <kbd>H</kbd> hint ·
+    <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute
+  </div>
+  <script>
+    window.__errors = [];
+    window.addEventListener('error', function (e) { window.__errors.push(String(e.message || e)); });
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
